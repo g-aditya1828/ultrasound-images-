@@ -1,0 +1,127 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\definecolor{primaryblue}{RGB}{30,58,138}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primaryblue}}{\chaptertitlename\ \thechapter}{20pt}{\Huge\color{black}}
+
+\begin{document}
+
+% --- TITLE PAGE ---
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\small\bfseries\color{primaryblue} Machine Learning \& Biomedical Computer Vision Project \par}
+  \vspace{1.2cm}
+  {\Huge\bfseries\color{primaryblue} MuscleVision \par}
+  \vspace{0.5cm}
+  {\Large\bfseries An Automated Deep Learning System for Muscle Architecture Extraction from Ultrasound Images \par}
+  \vspace{2cm}
+  {\normalsize\bfseries Prepared by: \par}
+  \vspace{0.2cm}
+  {[1024160001] Aditya Gupta \par}
+  {[1024160019] Akanskha Thakur \par}
+  \vspace{0.6cm}
+  {\textbf{Group:} [3p11] $|$ BE Third Year \par}
+  \vfill
+  {\bfseries Project Evaluation Report \par}
+  \vspace{0.3cm}
+  {\bfseries Department of Computer Science and Engineering \par}
+  {Thapar Institute of Engineering and Technology, Patiala \par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\chapter{Introduction}
+\section{Background and Context}
+Skeletal muscle architecture—the geometric arrangement of muscle fibres relative to the axis of force generation—is a primary determinant of muscle mechanics in biomechanics, sports science, and clinical rehabilitation. Three parameters are routinely extracted from longitudinal B-mode ultrasound scans:
+\begin{itemize}
+  \item \textbf{Pennation Angle (PA, degrees):} Angle between muscle fascicles and the deep aponeurosis.
+  \item \textbf{Fascicle Length (FL, mm):} Length of a muscle fascicle between the superficial and deep aponeuroses.
+  \item \textbf{Muscle Thickness (MT, mm):} Perpendicular distance between the superficial and deep aponeuroses.
+\end{itemize}
+
+\subsection{Problem Statement}
+Existing manual and classical image-processing approaches face three concrete limitations:
+\begin{enumerate}
+  \item \textbf{Manual annotation does not scale} across large longitudinal studies or multi-frame video sweeps.
+  \item \textbf{Classical computer vision fails under ultrasound speckle} and acoustic shadows.
+  \item \textbf{Thin-line fascicles vanish} (1--3 px wide, $<1\%$ foreground area) under naive fixed-size resizing and standard pixel-wise losses.
+\end{enumerate}
+
+\section{Project Objectives}
+\begin{enumerate}
+  \item Build a leak-free paired image--mask pipeline with stroke-width auditing and subject/sweep-aware splitting.
+  \item Train dual \textbf{ResNet34 Attention U-Net} models (fascicle and aponeurosis) with a full-resolution skip stream and \textbf{ComboLoss}.
+  \item Implement a deterministic clinical geometry engine for PA, FL, and MT.
+  \item Provide hysteresis post-processing, validation-tuned thresholding, and visual verification overlays.
+\end{enumerate}
+
+\chapter{Methodology and Design}
+\section{System Architecture}
+The system separates \textbf{anatomical segmentation} from \textbf{geometric measurement}:
+\[
+\text{Ultrasound Image} \rightarrow \text{Letterbox} \rightarrow
+\begin{cases}
+\text{Fascicle Model (+clDice)} \rightarrow \text{Hysteresis} \\
+\text{Aponeurosis Model} \rightarrow \text{Threshold}
+\end{cases}
+\rightarrow \text{Geometry Engine} \rightarrow (\text{PA}, \text{FL}, \text{MT})
+\]
+
+\section{Implementation Details}
+\subsection{Module 1: Data Pipeline, Caching \& Augmentation}
+\begin{itemize}
+  \item \textbf{Stem Pairing \& Mask Normalisation:} Matches mixed extensions and handles both $0/1$ and $0/255$ masks via \texttt{binarize\_mask()}.
+  \item \textbf{Aspect-Preserving Letterbox:} Scales up to \texttt{MAX\_SIDE=1024} without angle distortion; downscales masks with \texttt{INTER\_AREA} (threshold $0.15$) and $2\text{ px}$ fascicle dilation.
+  \item \textbf{Foreground-Centred Cropping:} $80\%$ of $384\times384$ crops centre near foreground pixels, paired with flip, affine, gamma, speckle noise, and blur augmentations.
+\end{itemize}
+
+\subsection{Module 2: Dual ResNet34 Attention U-Net \& ComboLoss}
+\begin{itemize}
+  \item \textbf{Encoder:} ImageNet-pretrained ResNet34 adapted to 1-channel grayscale by summing RGB weights in \texttt{conv1}.
+  \item \textbf{Decoder + Full-Res Stream:} Attention-gated skip connections plus a native-resolution branch (\texttt{self.hr}) concatenated into the final head.
+  \item \textbf{ComboLoss:} Weighted BCE + Focal-Tversky ($\alpha=0.3, \beta=0.7, \gamma=0.75$) + soft-skeleton \texttt{clDice} ($w_{\text{cl}}=0.5$ for fascicles).
+\end{itemize}
+
+\subsection{Module 3: Post-Processing \& Clinical Geometry Engine}
+\begin{itemize}
+  \item \textbf{Hysteresis:} Retains pixels above $0.6 \times \text{THR}$ connected to regions above $\text{THR}$.
+  \item \textbf{Geometry:} \texttt{fit\_aponeuroses()} fits linear sheets; \texttt{muscle\_thickness\_px()} computes perpendicular gap; \texttt{fascicle\_stats()} filters $3^\circ \le \text{PA} \le 60^\circ$ and computes weighted-median PA and intersection-based FL (with $\text{MT}/\sin(\text{PA})$ fallback).
+\end{itemize}
+
+\chapter{Results and Evaluation}
+\section{Performance Metrics}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Model / Stage & Thr & Val Dice & Test Dice & Test IoU & Test tolF1 ($\pm 3$px) \\
+\midrule
+Baseline U-Net ($512\times640$, Fascicle) & 0.50 & 0.1800 & --- & 0.1100 & 0.3100 \\
+ResNet34 Attn U-Net + HR + clDice (Fascicle) & 0.45 & 0.5234 & 0.5071 & 0.3398 & 0.6744 \\
+ResNet34 Attn U-Net (Aponeurosis) & 0.55 & 0.8102 & 0.7988 & 0.6651 & 0.8903 \\
+\bottomrule
+\end{tabular}
+\caption{Segmentation Performance Across Models (from project journal logs)}
+\end{table}
+
+\chapter{Conclusion}
+MuscleVision demonstrates that pairing specialized ResNet34 Attention U-Net models, thin-line preservation techniques, and topology-aware \texttt{clDice} loss with deterministic musculoskeletal geometry yields an interpretable, end-to-end ultrasound analysis pipeline. Future work includes automated scale-bar calibration for \texttt{PX\_PER\_MM}, temporal video smoothing, and uncertainty quantification.
+
+\begin{thebibliography}{9}
+\bibitem{unet} Ronneberger, O., Fischer, P., \& Brox, T. (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI.
+\bibitem{resnet} He, K., et al. (2016). Deep Residual Learning for Image Recognition. CVPR.
+\bibitem{attunet} Oktay, O., et al. (2018). Attention U-Net: Learning Where to Look for the Pancreas. MIDL.
+\bibitem{tversky} Abraham, N., \& Khan, N. M. (2019). A Novel Focal Tversky Loss Function with Improved Attention U-Net. ISBI.
+\bibitem{cldice} Shit, S., et al. (2021). clDice --- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation. CVPR.
+\end{thebibliography}
+
+\end{document}
