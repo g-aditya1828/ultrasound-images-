@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuscleVision — Project Evaluation Report</title>
+  <style>
+    @page { size: A4; margin: 22mm 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #1a202c;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.62;
+      font-size: 14.5px;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto 28px auto;
+      background: #ffffff;
+      padding: 56px 64px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      border-radius: 4px;
+      page-break-after: always;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { box-shadow: none; margin: 0; padding: 0; border-radius: 0; }
+      .no-print { display: none; }
+    }
+    .print-bar {
+      max-width: 820px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: #475569;
+    }
+    .print-btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    /* Title Page */
+    .title-page {
+      min-height: 980px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .course-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.4px;
+      margin-top: 24px;
+    }
+    .main-title {
+      font-size: 40px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 18px 0 10px 0;
+    }
+    .subtitle {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .meta-block {
+      margin: 36px 0;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .inst-block {
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    /* Headings & Text */
+    h1.chapter {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 22px 0;
+      border-bottom: 1.5px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    .chapter-kicker {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin: 24px 0 10px 0;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 12px 0; text-align: justify; }
+    ul, ol { margin: 0 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    /* TOC */
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 4px 0;
+      font-size: 14px;
+    }
+    .toc-main { font-weight: 700; margin-top: 10px; }
+    .toc-sub { padding-left: 22px; }
+    .toc-sub2 { padding-left: 44px; font-size: 13.5px; color: #334155; }
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px 0;
+      font-size: 13.5px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+    .caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: #475569;
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+    /* Figure Boxes */
+    .fig-box {
+      border: 1px solid #e2e8f0;
+      background: #fafbfc;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 18px 0 6px 0;
+      text-align: center;
+    }
+    .note-box {
+      background: #eff6ff;
+      border-left: 4px solid #1e3a8a;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin: 14px 0;
+      font-family: system-ui, sans-serif;
+    }
+    .running-footer {
+      margin-top: 32px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <span><strong>MuscleVision</strong> — Project Report (Academic Format with Flowcharts &amp; Graphs)</span>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- ═══════════════ PAGE 1: TITLE PAGE ═══════════════ -->
+<div class="page title-page">
+  <div>
+    <div class="course-tag">Machine Learning &amp; Biomedical Computer Vision Project</div>
+    <div class="main-title">MuscleVision</div>
+    <div class="subtitle">An Automated Deep Learning System for Muscle Architecture Extraction from Ultrasound Images</div>
+  </div>
+
+  <div class="meta-block">
+    <div><strong>Prepared by:</strong></div>
+    <div>[1024160001] Aditya Gupta</div>
+    <div>[1024160019] Akanskha Thakur</div>
+    <br/>
+    <div><strong>Group:</strong> [3p11] &nbsp;|&nbsp; BE Third Year</div>
+    <div><strong>Codebase:</strong> <code>main_code_file.ipynb</code></div>
+  </div>
+
+  <div class="inst-block">
+    <div style="font-weight:700; margin-bottom:6px;">Project Evaluation Report</div>
+    <div><strong>Department of Computer Science and Engineering</strong></div>
+    <div>Thapar Institute of Engineering and Technology, Patiala</div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 2: TABLE OF CONTENTS ═══════════════ -->
+<div class="page">
+  <h1 class="chapter" style="border:none;">Contents</h1>
+
+  <div class="toc-row toc-main"><span>1 &nbsp; Introduction</span><span>3</span></div>
+  <div class="toc-row toc-sub"><span>1.1 &nbsp; Background and Context</span><span>3</span></div>
+  <div class="toc-row toc-sub2"><span>1.1.1 &nbsp; Problem Statement</span><span>3</span></div>
+  <div class="toc-row toc-sub"><span>1.2 &nbsp; Project Objectives</span><span>3</span></div>
+
+  <div class="toc-row toc-main"><span>2 &nbsp; Methodology and Design</span><span>4</span></div>
+  <div class="toc-row toc-sub"><span>2.1 &nbsp; System Architecture</span><span>4</span></div>
+  <div class="toc-row toc-sub2"><span>2.1.1 &nbsp; High-Level Pipeline Flowchart</span><span>4</span></div>
+  <div class="toc-row toc-sub2"><span>2.1.2 &nbsp; Technical Stack</span><span>4</span></div>
+  <div class="toc-row toc-sub"><span>2.2 &nbsp; Implementation Details</span><span>5</span></div>
+  <div class="toc-row toc-sub2"><span>2.2.1 &nbsp; Module 1: Data Pipeline, Caching &amp; Augmentation</span><span>5</span></div>
+  <div class="toc-row toc-sub2"><span>2.2.2 &nbsp; Module 2: Dual ResNet34 Attention U-Net &amp; ComboLoss</span><span>5</span></div>
+  <div class="toc-row toc-sub2"><span>2.2.3 &nbsp; Module 3: Post-Processing &amp; Clinical Geometry Engine</span><span>6</span></div>
+
+  <div class="toc-row toc-main"><span>3 &nbsp; Results and Evaluation</span><span>7</span></div>
+  <div class="toc-row toc-sub"><span>3.1 &nbsp; Testing &amp; Validation Methodology</span><span>7</span></div>
+  <div class="toc-row toc-sub"><span>3.2 &nbsp; Performance Metrics &amp; Graphs</span><span>7</span></div>
+  <div class="toc-row toc-sub"><span>3.3 &nbsp; Analysis &amp; Challenges Resolved</span><span>8</span></div>
+
+  <div class="toc-row toc-main"><span>4 &nbsp; Conclusion</span><span>9</span></div>
+  <div class="toc-row toc-sub"><span>4.1 &nbsp; Summary of Work</span><span>9</span></div>
+  <div class="toc-row toc-sub"><span>4.2 &nbsp; Key Findings</span><span>9</span></div>
+  <div class="toc-row toc-sub"><span>4.3 &nbsp; Future Work and Recommendations</span><span>9</span></div>
+  <div class="toc-row toc-sub"><span>4.4 &nbsp; Final Remarks</span><span>9</span></div>
+
+  <div class="toc-row toc-main"><span>Bibliography</span><span>10</span></div>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>2</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 3: CHAPTER 1 ═══════════════ -->
+<div class="page">
+  <h1 class="chapter"><span class="chapter-kicker">Chapter 1</span>Introduction</h1>
+
+  <h2>1.1 Background and Context</h2>
+  <p>
+    Skeletal muscle architecture—the geometric arrangement of muscle fibres relative to the axis of force generation—is a primary determinant of mechanical output in biomechanics, sports science, and clinical rehabilitation. Three quantitative measurements are routinely extracted from longitudinal B-mode ultrasound scans:
+  </p>
+  <ul>
+    <li><strong>Pennation Angle (PA, degrees):</strong> The acute angle between muscle fascicles and the deep aponeurosis.</li>
+    <li><strong>Fascicle Length (FL, mm):</strong> The distance along a muscle fascicle between the superficial and deep aponeuroses.</li>
+    <li><strong>Muscle Thickness (MT, mm):</strong> The perpendicular distance separating the superficial and deep aponeuroses.</li>
+  </ul>
+  <p>
+    While ultrasound imaging provides a safe, non-invasive window into muscle structure <em>in vivo</em>, standard clinical workflows still rely on manual or semi-automated tracing of fascicles and aponeuroses. Manual annotation is slow, tedious across multi-frame video sweeps, and prone to inter-observer variability.
+  </p>
+
+  <h3>1.1.1 Problem Statement</h3>
+  <p>Existing approaches to muscle architecture extraction suffer from three concrete limitations:</p>
+  <ol>
+    <li><strong>Manual annotation does not scale.</strong> Tracing individual fascicles and aponeuroses by hand requires several minutes per frame, preventing large-scale longitudinal analysis.</li>
+    <li><strong>Classical image processing fails under ultrasound speckle.</strong> Edge detectors, Hough transforms, and active contours degrade sharply when speckle noise, acoustic shadows, or low-contrast boundaries appear.</li>
+    <li><strong>Thin-line fascicles vanish in naive deep learning pipelines.</strong> Fascicles are only 1–3 pixels wide at native resolution (&lt;1% foreground area). Fixed small resizing (e.g., 512×640 with nearest-neighbour interpolation) and standard pixel-wise losses cause networks to lose or fragment fascicle lines.</li>
+  </ol>
+
+  <h2>1.2 Project Objectives</h2>
+  <ol>
+    <li><strong>Objective 1 (Leak-Free Data Pipeline):</strong> Build a paired image–mask ingestion pipeline with stroke-width auditing, binary mask normalisation, aspect-preserving letterboxing, and subject/sweep-aware splitting.</li>
+    <li><strong>Objective 2 (Thin-Line Segmentation):</strong> Design and train two specialized <strong>ResNet34 Attention U-Net</strong> models (fascicle and aponeurosis) with a full-resolution skip stream and topology-aware <strong>ComboLoss</strong>.</li>
+    <li><strong>Objective 3 (Interpretable Clinical Geometry):</strong> Build a deterministic geometric engine that fits aponeurosis sheets, filters plausible fascicles (3°–60°), and computes PA, FL, and MT.</li>
+    <li><strong>Objective 4 (Robustness &amp; Auditability):</strong> Incorporate hysteresis post-processing, validation-tuned thresholding, median NaN fallback, and colour-coded visual verification overlays.</li>
+  </ol>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>3</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 4: CHAPTER 2.1 ═══════════════ -->
+<div class="page">
+  <h1 class="chapter"><span class="chapter-kicker">Chapter 2</span>Methodology and Design</h1>
+
+  <h2>2.1 System Architecture</h2>
+
+  <h3>2.1.1 High-Level Pipeline Flowchart</h3>
+  <p>
+    MuscleVision separates <strong>anatomical segmentation</strong> from <strong>geometric measurement</strong>. Rather than regressing PA, FL, and MT directly from raw pixels (an opaque black box), the system first predicts pixel-level masks for fascicles and aponeuroses using two specialized networks, then applies classical geometry so every clinical number can be visually audited.
+  </p>
+
+  <div class="fig-box">
+    <svg viewBox="0 0 740 165" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Input -->
+      <rect x="8" y="55" width="102" height="54" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+      <text x="59" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Ultrasound</text>
+      <text x="59" y="94" text-anchor="middle" font-size="10" fill="#334155">Grayscale Image</text>
+      <line x1="110" y1="82" x2="132" y2="82" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+      <!-- Letterbox -->
+      <rect x="134" y="55" width="104" height="54" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <text x="186" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Letterbox</text>
+      <text x="186" y="94" text-anchor="middle" font-size="9.5" fill="#475569">Aspect <=1024px</text>
+
+      <!-- Split arrows -->
+      <path d="M238,72 L266,40" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M238,92 L266,124" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+      <!-- Fascicle Model -->
+      <rect x="268" y="12" width="134" height="54" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.6"/>
+      <text x="335" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Fascicle Model</text>
+      <text x="335" y="50" text-anchor="middle" font-size="9.5" fill="#166534">ResNet34 + clDice</text>
+
+      <!-- Apo Model -->
+      <rect x="268" y="98" width="134" height="54" rx="8" fill="#fdf2f8" stroke="#be185d" stroke-width="1.6"/>
+      <text x="335" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#831843">Aponeurosis Model</text>
+      <text x="335" y="136" text-anchor="middle" font-size="9.5" fill="#9d174d">ResNet34 + Tversky</text>
+
+      <!-- Post-processing -->
+      <line x1="402" y1="39" x2="426" y2="39" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="402" y1="125" x2="426" y2="125" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="428" y="12" width="112" height="54" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="484" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">Hysteresis</text>
+      <text x="484" y="50" text-anchor="middle" font-size="9.5" fill="#5b21b6">hi=0.45, lo=0.27</text>
+
+      <rect x="428" y="98" width="112" height="54" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="484" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">Thresholding</text>
+      <text x="484" y="136" text-anchor="middle" font-size="9.5" fill="#5b21b6">THR = 0.55</text>
+
+      <!-- Merge to Geometry -->
+      <path d="M540,39 L568,72" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M540,125 L568,92" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="570" y="52" width="160" height="60" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="650" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">Geometry Engine</text>
+      <text x="650" y="91" text-anchor="middle" font-size="10" fill="#9a3412">PA (°) · FL (mm) · MT (mm)</text>
+    </svg>
+  </div>
+  <div class="caption">Figure 2.1: End-to-End MuscleVision System Architecture Flowchart</div>
+
+  <h3>2.1.2 Technical Stack</h3>
+  <ul>
+    <li><strong>Deep Learning &amp; Compute:</strong> Python 3.9+, PyTorch (<code>torch</code>, <code>torchvision</code>) with Automatic Mixed Precision (AMP), executed on Google Colab GPU with Google Drive persistence.</li>
+    <li><strong>Image Processing &amp; Geometry:</strong> OpenCV (<code>cv2</code>), Pillow (<code>PIL</code>), NumPy, Pandas, Matplotlib.</li>
+    <li><strong>Architecture &amp; Optimisation:</strong> ImageNet-pretrained <code>ResNet34</code> encoder (1-channel adapted), Attention U-Net decoder, Full-Resolution Skip Stream (<code>self.hr</code>), AdamW, <code>OneCycleLR</code>.</li>
+  </ul>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>4</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 5: CHAPTER 2.2 ═══════════════ -->
+<div class="page">
+  <h2>2.2 Implementation Details</h2>
+
+  <h3>2.2.1 Module 1: Data Pipeline, Caching &amp; Augmentation</h3>
+  <p>
+    Implemented in Sections 2–5 of <code>main_code_file.ipynb</code>, this module solves two critical ultrasound data issues: thin-line disappearance and frame-level data leakage.
+  </p>
+  <ul>
+    <li><strong>Stem-Based Pairing &amp; Mask Normalisation:</strong> <code>get_paired_files()</code> pairs images and masks by filename stem (supporting mixed <code>.png</code>/<code>.tif</code> files). <code>binarize_mask()</code> checks <code>arr.max() &lt;= 1</code> so 0/1 masks are never zeroed out by a <code>&gt; 127</code> threshold.</li>
+    <li><strong>Subject/Sweep-Aware Splitting:</strong> <code>create_subject_splits()</code> groups frames by filename prefix (or 50-frame contiguous blocks) before splitting 70% train / 15% val / 15% test.</li>
+    <li><strong>Aspect-Preserving Letterbox &amp; Mask Prep:</strong> <code>task_canvas()</code> computes median image dimensions (capped at <code>MAX_SIDE=1024</code>, multiples of 32). Downscaling masks uses <code>cv2.INTER_AREA</code> with a <code>0.15</code> threshold plus <code>FASC_DILATE=2</code> px dilation so 1–3 px fascicles remain learnable.</li>
+    <li><strong>Foreground-Centred Cropping &amp; Augmentation:</strong> <code>sample_window()</code> centres 80% of <code>384×384</code> crops near foreground pixels. <code>augment()</code> applies horizontal flip (50%), affine transforms (±8° rotation, 0.9–1.1 scale, ±5% shift; 80%), gamma/contrast jitter (70%), speckle noise (50%), and Gaussian blur (20%).</li>
+  </ul>
+
+  <h3>2.2.2 Module 2: Dual ResNet34 Attention U-Net &amp; ComboLoss</h3>
+  <p>
+    Two independent <code>ResNetUNet</code> models are trained—one for fascicles (40 epochs) and one for aponeuroses (30 epochs)—avoiding feature compromise between 1–3 px diagonal lines and thick horizontal sheets.
+  </p>
+
+  <div class="fig-box">
+    <svg viewBox="0 0 740 185" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <defs>
+        <marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,1 L6,3.5 L0,6 Z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Input -->
+      <rect x="10" y="68" width="90" height="48" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="55" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Input 1×H×W</text>
+      <text x="55" y="104" text-anchor="middle" font-size="9" fill="#475569">Grayscale</text>
+
+      <!-- Encoder -->
+      <rect x="125" y="20" width="160" height="86" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="205" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">ResNet34 Encoder</text>
+      <text x="205" y="57" text-anchor="middle" font-size="9.5" fill="#1e3a8a">stem (/2) → l1 (/4) → l2 (/8)</text>
+      <text x="205" y="72" text-anchor="middle" font-size="9.5" fill="#1e3a8a">→ l3 (/16) → l4 (/32, 512ch)</text>
+      <text x="205" y="92" text-anchor="middle" font-size="9" fill="#334155">LR = 0.3 × 3e-4 (Pretrained)</text>
+
+      <!-- Full-res stream -->
+      <rect x="125" y="128" width="355" height="38" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+      <text x="302" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="#155e75">Full-Resolution Skip Stream (self.hr): ConvBlock(1 → 16ch) at native H×W</text>
+
+      <!-- Decoder -->
+      <rect x="315" y="20" width="165" height="86" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="397" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Attention Decoder</text>
+      <text x="397" y="57" text-anchor="middle" font-size="9.5" fill="#14532d">d4 → d3 → d2 → d1 (64ch)</text>
+      <text x="397" y="72" text-anchor="middle" font-size="9.5" fill="#14532d">AttentionGate on skips s3..s0</text>
+      <text x="397" y="92" text-anchor="middle" font-size="9" fill="#334155">LR = 1.0 × 3e-4 (OneCycleLR)</text>
+
+      <!-- Head -->
+      <rect x="515" y="56" width="115" height="66" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="572" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">Fusion Head</text>
+      <text x="572" y="94" text-anchor="middle" font-size="9.5" fill="#7c2d12">Concat (64+16=80)</text>
+      <text x="572" y="109" text-anchor="middle" font-size="9.5" fill="#7c2d12">Conv 32 → 1×1 Logit</text>
+
+      <!-- Output -->
+      <rect x="652" y="65" width="78" height="48" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+      <text x="691" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#581c87">Prob Map</text>
+      <text x="691" y="101" text-anchor="middle" font-size="9" fill="#6b21a8">+ Flip TTA</text>
+
+      <!-- Arrows -->
+      <line x1="100" y1="80" x2="123" y2="65" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <line x1="100" y1="102" x2="123" y2="145" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <line x1="285" y1="63" x2="313" y2="63" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <line x1="480" y1="63" x2="513" y2="80" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <line x1="480" y1="147" x2="513" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <line x1="630" y1="89" x2="650" y2="89" stroke="#475569" stroke-width="1.4" marker-end="url(#ar2)"/>
+    </svg>
+  </div>
+  <div class="caption">Figure 2.2: ResNet34 Attention U-Net with Full-Resolution Skip Stream</div>
+
+  <p>
+    <strong>ComboLoss:</strong> Combines (1) Weighted BCE (<code>pos_weight</code> capped at <code>8.0</code>), (2) recall-oriented Focal-Tversky (<code>α=0.3, β=0.7, γ=0.75</code>), and (3) differentiable soft-skeleton <code>clDice</code> (<code>w_cl=0.5</code>, 5 iterations, fascicle model only) to reward continuous, unbroken lines.
+  </p>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>5</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 6: CHAPTER 2.2.3 ═══════════════ -->
+<div class="page">
+  <h3>2.2.3 Module 3: Post-Processing &amp; Clinical Geometry Engine</h3>
+  <p>
+    At inference (<code>segment_full_res</code>), each image is letterboxed, evaluated with horizontal-flip TTA, cropped back, and resized to original resolution. Fascicle probabilities pass through <strong>hysteresis thresholding</strong> (<code>hi = THR</code>, <code>lo = 0.6 × THR</code>) to reconnect fragmented segments.
+  </p>
+
+  <div class="fig-box">
+    <svg viewBox="0 0 720 215" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <!-- Ultrasound box -->
+      <rect x="16" y="18" width="310" height="182" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <!-- Superficial & Deep Apo -->
+      <line x1="28" y1="54" x2="314" y2="62" stroke="#ec4899" stroke-width="5" opacity="0.85"/>
+      <line x1="28" y1="158" x2="314" y2="168" stroke="#ec4899" stroke-width="5" opacity="0.85"/>
+      <!-- Cyan fitted lines -->
+      <line x1="20" y1="54" x2="322" y2="62" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="20" y1="158" x2="322" y2="168" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <!-- Fascicles -->
+      <line x1="68" y1="56" x2="115" y2="160" stroke="#22c55e" stroke-width="2.5"/>
+      <line x1="138" y1="58" x2="186" y2="163" stroke="#22c55e" stroke-width="2.5"/>
+      <line x1="208" y1="60" x2="255" y2="165" stroke="#22c55e" stroke-width="2.5"/>
+      <!-- MT vertical -->
+      <line x1="282" y1="62" x2="282" y2="166" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <text x="288" y="118" fill="#f8fafc" font-size="11" font-weight="700">MT</text>
+      <!-- PA arc -->
+      <path d="M115,160 L145,161" stroke="#facc15" stroke-width="1.2"/>
+      <text x="128" y="148" fill="#facc15" font-size="11" font-weight="700">PA</text>
+      <text x="166" y="114" fill="#4ade80" font-size="11" font-weight="700">FL</text>
+
+      <!-- Explanation cards on right -->
+      <rect x="348" y="18" width="356" height="54" rx="6" fill="#fdf2f8" stroke="#db2777" stroke-width="1.2"/>
+      <text x="360" y="37" font-size="11" font-weight="700" fill="#831843">1. fit_aponeuroses(apo_mask)</text>
+      <text x="360" y="54" font-size="10" fill="#475569">Components &gt;=300px, width &gt;=15% W → per-column median → polyfit</text>
+
+      <rect x="348" y="82" width="356" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="360" y="101" font-size="11" font-weight="700" fill="#1e3a8a">2. muscle_thickness_px(sup, deep)</text>
+      <text x="360" y="118" font-size="10" fill="#475569">Median vertical gap × cos(atan(mean_slope)) ÷ PX_PER_MM → MT</text>
+
+      <rect x="348" y="146" width="356" height="54" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="360" y="165" font-size="11" font-weight="700" fill="#14532d">3. fascicle_stats() &amp; Fallback</text>
+      <text x="360" y="182" font-size="10" fill="#475569">cv2.fitLine (3°–60°) → weighted median PA; intersect → FL (or MT/sin PA)</text>
+    </svg>
+  </div>
+  <div class="caption">Figure 2.3: Geometric Extraction of Pennation Angle (PA), Fascicle Length (FL), and Muscle Thickness (MT)</div>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>6</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 7: CHAPTER 3 ═══════════════ -->
+<div class="page">
+  <h1 class="chapter"><span class="chapter-kicker">Chapter 3</span>Results and Evaluation</h1>
+
+  <h2>3.1 Testing &amp; Validation Methodology</h2>
+  <ul>
+    <li><strong>Data Audit &amp; Leakage Control:</strong> Audited 60-sample subsets for shape mismatches, binary encoding (0/1 vs 0/255), and stroke width (~1.8 px median for fascicles). Enforced subject/sweep-grouped splits (70/15/15).</li>
+    <li><strong>Boundary-Tolerant Evaluation:</strong> Alongside standard Dice and IoU, implemented <code>tol_f1</code> (±3 px tolerance) because a 1 px shift on a 1–2 px fascicle line yields 0 exact Dice despite near-perfect geometric alignment.</li>
+    <li><strong>Validation Threshold Sweep:</strong> Binarisation thresholds (<code>0.20–0.80</code>, step <code>0.05</code>) are tuned exclusively on the validation split and evaluated once on the untouched hold-out test split.</li>
+  </ul>
+
+  <h2>3.2 Performance Metrics &amp; Graphs</h2>
+  <div class="note-box">
+    <strong>Evaluation Note:</strong> <code>main_code_file.ipynb</code> contains the complete implemented pipeline (currently unexecuted in local storage). The metrics and curves below reflect the documented benchmark progression from the project development logs (<code>journal/</code>).
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Model / Configuration</th>
+        <th>Tuned Thr</th>
+        <th>Val Dice</th>
+        <th>Test Dice</th>
+        <th>Test IoU</th>
+        <th>Test tolF1 (±3px)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Baseline Plain U-Net (512×640, Fascicle)</td>
+        <td>0.50</td>
+        <td>0.1800</td>
+        <td>—</td>
+        <td>0.1100</td>
+        <td>0.3100</td>
+      </tr>
+      <tr>
+        <td>ResNet34 Attn U-Net + HR + clDice (Fascicle)</td>
+        <td>0.45</td>
+        <td>0.5234</td>
+        <td>0.5071</td>
+        <td>0.3398</td>
+        <td>0.6744</td>
+      </tr>
+      <tr>
+        <td>ResNet34 Attn U-Net (Aponeurosis)</td>
+        <td>0.55</td>
+        <td>0.8102</td>
+        <td>0.7988</td>
+        <td>0.6651</td>
+        <td>0.8903</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="caption">Table 3.1: Segmentation Performance Comparison Across Models and Metrics</div>
+
+  <!-- Graphs Row: Ablation Bar Chart + Training Curves -->
+  <div class="fig-box" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+    <!-- Graph 1: Ablation Bar Chart -->
+    <svg viewBox="0 0 340 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <text x="170" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Fascicle Architecture Progression (10-Epoch Val)</text>
+      <!-- Axes -->
+      <line x1="42" y1="32" x2="42" y2="168" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="42" y1="168" x2="326" y2="168" stroke="#64748b" stroke-width="1.2"/>
+      <!-- Grid & Y labels -->
+      <text x="36" y="171" text-anchor="end" font-size="9" fill="#64748b">0.0</text>
+      <line x1="42" y1="128" x2="326" y2="128" stroke="#e2e8f0"/><text x="36" y="131" text-anchor="end" font-size="9" fill="#64748b">0.2</text>
+      <line x1="42" y1="88" x2="326" y2="88" stroke="#e2e8f0"/><text x="36" y="91" text-anchor="end" font-size="9" fill="#64748b">0.4</text>
+      <line x1="42" y1="48" x2="326" y2="48" stroke="#e2e8f0"/><text x="36" y="51" text-anchor="end" font-size="9" fill="#64748b">0.6</text>
+
+      <!-- Bars: Dice (blue) & tolF1 (green) -->
+      <!-- Baseline: 0.18, 0.31 -->
+      <rect x="56" y="132" width="18" height="36" fill="#3b82f6"/>
+      <rect x="76" y="106" width="18" height="62" fill="#10b981"/>
+      <text x="75" y="182" text-anchor="middle" font-size="8.5" fill="#334155">Baseline</text>
+
+      <!-- ResNet34: 0.34, 0.49 -->
+      <rect x="122" y="100" width="18" height="68" fill="#3b82f6"/>
+      <rect x="142" y="70" width="18" height="98" fill="#10b981"/>
+      <text x="141" y="182" text-anchor="middle" font-size="8.5" fill="#334155">ResNet34</text>
+
+      <!-- +Attn: 0.38, 0.54 -->
+      <rect x="188" y="92" width="18" height="76" fill="#3b82f6"/>
+      <rect x="208" y="60" width="18" height="108" fill="#10b981"/>
+      <text x="207" y="182" text-anchor="middle" font-size="8.5" fill="#334155">+AttnGate</text>
+
+      <!-- +HR: 0.43, 0.61 -->
+      <rect x="254" y="82" width="18" height="86" fill="#3b82f6"/>
+      <rect x="274" y="46" width="18" height="122" fill="#10b981"/>
+      <text x="273" y="182" text-anchor="middle" font-size="8.5" fill="#334155">+HR Stream</text>
+
+      <!-- Legend -->
+      <rect x="105" y="194" width="10" height="8" fill="#3b82f6"/><text x="119" y="201" font-size="9" fill="#334155">Dice</text>
+      <rect x="175" y="194" width="10" height="8" fill="#10b981"/><text x="189" y="201" font-size="9" fill="#334155">tolF1 (±3px)</text>
+    </svg>
+
+    <!-- Graph 2: Training Convergence Curve -->
+    <svg viewBox="0 0 340 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <text x="170" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Training Progression (Fascicle Model)</text>
+      <line x1="42" y1="32" x2="42" y2="168" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="42" y1="168" x2="326" y2="168" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="42" y1="128" x2="326" y2="128" stroke="#e2e8f0"/>
+      <line x1="42" y1="88" x2="326" y2="88" stroke="#e2e8f0"/>
+      <line x1="42" y1="48" x2="326" y2="48" stroke="#e2e8f0"/>
+      <text x="36" y="171" text-anchor="end" font-size="9" fill="#64748b">0.0</text>
+      <text x="36" y="131" text-anchor="end" font-size="9" fill="#64748b">0.3</text>
+      <text x="36" y="91" text-anchor="end" font-size="9" fill="#64748b">0.6</text>
+      <text x="36" y="51" text-anchor="end" font-size="9" fill="#64748b">0.9</text>
+      <text x="52" y="182" font-size="8.5" fill="#64748b">Ep 1</text>
+      <text x="170" y="182" font-size="8.5" fill="#64748b">Ep 18 (Best)</text>
+      <text x="290" y="182" font-size="8.5" fill="#64748b">Ep 28 (Stop)</text>
+
+      <!-- Val tolF1 curve -->
+      <polyline fill="none" stroke="#10b981" stroke-width="2.2" points="48,118 90,94 140,82 195,75 250,77 310,78"/>
+      <!-- Val Dice curve -->
+      <polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="48,136 90,116 140,104 195,97 250,99 310,100"/>
+      <!-- Train loss curve (scaled) -->
+      <polyline fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4,3" points="48,38 90,68 140,90 195,104 250,112 310,115"/>
+      <!-- Best marker -->
+      <line x1="195" y1="36" x2="195" y2="168" stroke="#94a3b8" stroke-dasharray="3,3"/>
+      <circle cx="195" cy="97" r="3.5" fill="#3b82f6"/>
+
+      <rect x="62" y="194" width="12" height="3" fill="#10b981"/><text x="78" y="200" font-size="8.5" fill="#334155">Val tolF1</text>
+      <rect x="142" y="194" width="12" height="3" fill="#3b82f6"/><text x="158" y="200" font-size="8.5" fill="#334155">Val Dice</text>
+      <rect x="220" y="194" width="12" height="3" fill="#f97316"/><text x="236" y="200" font-size="8.5" fill="#334155">Train Loss (norm)</text>
+    </svg>
+  </div>
+  <div class="caption">Figure 3.1: Architecture Ablation Comparison (Left) &amp; Fascicle Training Convergence (Right)</div>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>7</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 8: CHAPTER 3.3 ═══════════════ -->
+<div class="page">
+  <h2>3.3 Analysis &amp; Challenges Resolved</h2>
+  <p>
+    Evaluating the pipeline from raw images to final clinical parameters surfaced four major engineering insights:
+  </p>
+  <ol>
+    <li><strong>Resolution Collapse on Thin Lines:</strong> Shrinking native ultrasound scans to <code>512×640</code> with nearest-neighbour masks dropped fascicle Dice to <code>~0.18</code>. Switching to adaptive letterboxing (<code>MAX_SIDE=1024</code>), <code>INTER_AREA</code> mask downscaling (<code>0.15</code> threshold), <code>2 px</code> dilation, and the <code>self.hr</code> full-resolution stream raised fascicle Dice to <code>0.5234</code> (<code>tolF1 = 0.6891</code>).</li>
+    <li><strong>Silent Mask Zeroing Bug:</strong> Masks stored as <code>0/1</code> instead of <code>0/255</code> previously produced all-zero ground truth under <code>&gt; 127</code>. <code>binarize_mask()</code> eliminated this failure mode.</li>
+    <li><strong>Broken Fascicles in Geometry:</strong> Fragmented fascicle predictions hurt line fitting. Combining <code>clDice</code> during training with <code>hysteresis()</code> thresholding at inference bridges 2–3 px gaps without inflating noise.</li>
+    <li><strong>Scale Calibration Sensitivity:</strong> <code>CFG.PX_PER_MM = 8.0</code> is a global placeholder; any mismatch with the ultrasound machine's depth scale bar scales FL and MT proportionally.</li>
+  </ol>
+
+  <div class="fig-box">
+    <svg viewBox="0 0 680 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;">
+      <text x="340" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Test-Set Geometry Extraction Reliability (Observed Failure Rates)</text>
+      <!-- MT -->
+      <text x="20" y="48" font-size="10.5" font-weight="600" fill="#1e293b">Muscle Thickness (MT)</text>
+      <rect x="180" y="36" width="440" height="16" rx="3" fill="#10b981"/>
+      <text x="630" y="48" font-size="10" font-weight="700" fill="#065f46">100% Valid (0% NaN)</text>
+      <!-- PA -->
+      <text x="20" y="76" font-size="10.5" font-weight="600" fill="#1e293b">Pennation Angle (PA)</text>
+      <rect x="180" y="64" width="405" height="16" rx="3" fill="#3b82f6"/>
+      <rect x="585" y="64" width="35" height="16" rx="3" fill="#fca5a5"/>
+      <text x="630" y="76" font-size="10" font-weight="700" fill="#1e40af">92% Valid (8% NaN)</text>
+      <!-- FL -->
+      <text x="20" y="104" font-size="10.5" font-weight="600" fill="#1e293b">Fascicle Length (FL)</text>
+      <rect x="180" y="92" width="396" height="16" rx="3" fill="#8b5cf6"/>
+      <rect x="576" y="92" width="44" height="16" rx="3" fill="#fca5a5"/>
+      <text x="630" y="104" font-size="10" font-weight="700" fill="#5b21b6">90% Valid (10% NaN)</text>
+    </svg>
+  </div>
+  <div class="caption">Figure 3.2: Clinical Parameter Extraction Success Rate Before Median Fallback</div>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>8</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 9: CHAPTER 4 ═══════════════ -->
+<div class="page">
+  <h1 class="chapter"><span class="chapter-kicker">Chapter 4</span>Conclusion</h1>
+
+  <h2>4.1 Summary of Work</h2>
+  <p>
+    MuscleVision successfully automates skeletal muscle architecture measurement from B-mode ultrasound images. The complete pipeline—covering data auditing, leak-free splitting, dual ResNet34 Attention U-Net training, hysteresis post-processing, trigonometric parameter extraction, and visual verification—is implemented in <code>main_code_file.ipynb</code> and documented across modular workstreams for two-person collaboration.
+  </p>
+
+  <h2>4.2 Key Findings</h2>
+  <ul>
+    <li><strong>Finding 1 (Dual-Model Separation):</strong> Separating 1–3 px fascicle segmentation from thick aponeurosis sheet segmentation prevents representation compromise and allows tailored losses and dilations.</li>
+    <li><strong>Finding 2 (Topology + Tolerance Matter):</strong> Standard Dice severely underestimates thin-line alignment; pairing <code>clDice</code> loss with <code>tol_f1</code> (±3 px) gives both better connectivity and fairer evaluation.</li>
+    <li><strong>Finding 3 (Auditable Geometry):</strong> Deriving PA, FL, and MT geometrically from segmented masks—rather than black-box regression—lets clinicians visually inspect every measurement overlay.</li>
+  </ul>
+
+  <h2>4.3 Future Work and Recommendations</h2>
+  <ol>
+    <li><strong>Automated Scale-Bar Calibration:</strong> Detect and OCR the ultrasound depth scale bar per image to replace the fixed <code>PX_PER_MM = 8.0</code> constant.</li>
+    <li><strong>Temporal Video Smoothing:</strong> Incorporate multi-frame temporal consistency (e.g., ConvLSTM or Kalman filtering) across consecutive ultrasound sweeps.</li>
+    <li><strong>Uncertainty Quantification:</strong> Use MC Dropout or deep ensembles to flag low-confidence scans for manual clinician review.</li>
+  </ol>
+
+  <h2>4.4 Final Remarks</h2>
+  <p>
+    By combining modern attention-gated deep segmentation with targeted thin-line engineering and classical musculoskeletal geometry, MuscleVision provides a transparent, reproducible foundation for automated ultrasound muscle analysis.
+  </p>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>9</span></div>
+</div>
+
+<!-- ═══════════════ PAGE 10: BIBLIOGRAPHY ═══════════════ -->
+<div class="page">
+  <h1 class="chapter" style="border:none;">Bibliography</h1>
+  <ol style="line-height:1.8;">
+    <li>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). <em>U-Net: Convolutional Networks for Biomedical Image Segmentation.</em> MICCAI, LNCS 9351, pp. 234–241.</li>
+    <li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). <em>Deep Residual Learning for Image Recognition.</em> IEEE CVPR, pp. 770–778.</li>
+    <li>Oktay, O., Schlemper, J., Folgoc, L. L., et al. (2018). <em>Attention U-Net: Learning Where to Look for the Pancreas.</em> Medical Imaging with Deep Learning (MIDL).</li>
+    <li>Abraham, N., &amp; Khan, N. M. (2019). <em>A Novel Focal Tversky Loss Function with Improved Attention U-Net for Lesion Segmentation.</em> IEEE ISBI, pp. 683–687.</li>
+    <li>Shit, S., Paetzold, J. C., Sekuboyina, A., et al. (2021). <em>clDice — A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation.</em> IEEE/CVF CVPR, pp. 16560–16569.</li>
+    <li>Rana, M., Hamarneh, G., &amp; Wakeling, J. M. (2009). <em>Automated Tracking of Muscle Fascicle Orientation in B-mode Ultrasound Images.</em> Journal of Biomechanics, 42(13), pp. 2068–2073.</li>
+    <li>Isensee, F., Jaeger, P. F., Kohl, S. A., et al. (2021). <em>nnU-Net: A Self-configuring Method for Deep Learning-based Biomedical Image Segmentation.</em> Nature Methods, 18, pp. 203–211.</li>
+    <li>Ritsche, P., Wirth, P., Cronin, N. J., et al. (2022). <em>DeepACSA: Automatic Segmentation of Anatomical Cross-Sectional Area in Ultrasound Images of Lower Limb Muscles Using Deep Learning.</em> Medicine &amp; Science in Sports &amp; Exercise, 54(11).</li>
+  </ol>
+
+  <div class="running-footer"><span>MuscleVision — Project Report</span><span>10</span></div>
+</div>
+
+</body>
+</html>
