@@ -181,7 +181,7 @@ This project naturally splits into two independent but connected workstreams tha
 
 ---
 
-### 👤 Person A — Model Development & Training
+### 👤 ADITYA GUPTA — Model Development & Training
 
 **Owns**: Everything inside the neural network — architecture design, loss functions, training pipelines, and segmentation quality.
 
@@ -236,7 +236,7 @@ This project naturally splits into two independent but connected workstreams tha
 
 ---
 
-### 👤 Person B — Data Pipeline & Geometry Engine
+### 👤 AKANKSHA THAKUR— Data Pipeline & Geometry Engine
 
 **Owns**: Everything outside the neural network — data loading, augmentation, post-processing, and the geometric extraction of clinical parameters.
 
