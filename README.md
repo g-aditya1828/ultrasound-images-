@@ -1,4 +1,4 @@
-# 🦾 MuscleVision — Automated Muscle Architecture Analysis from Ultrasound Images
+# 🦾Automated Muscle Architecture Analysis from Ultrasound Images
 
 > *Automatically measuring what the human eye struggles to measure consistently.*
 
